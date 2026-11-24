@@ -1,0 +1,21 @@
+Isolamento do cenário da Q2 (ArchUnit)
+data: 2026-10-27T18:07:47-03:00
+regra: o cenário depende só de com.recurrence.contract.., com.recurrence.exception.., java.. e avaliacao..
+classes analisadas: 14
+  avaliacao.Casos
+  avaliacao.Casos$Acao
+  avaliacao.Casos$Caso
+  avaliacao.Casos$Guardar
+  avaliacao.Classe
+  avaliacao.Contexto
+  avaliacao.Dados
+  avaliacao.EvaluationScenario
+  avaliacao.Fixtures
+  avaliacao.Oraculo
+  avaliacao.Registro
+  avaliacao.Registro$Linha
+  avaliacao.Verificacao
+  avaliacao.Verificacao$Campo
+violações: 0
+controle negativo (controle.UsaImplementacao, deve acusar): 1 violação(ões)
+  Method <controle.UsaImplementacao.implementacao()> references class object <com.recurrence.core.ProviderFactory> in (UsaImplementacao.java:9)

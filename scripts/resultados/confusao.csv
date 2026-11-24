@@ -1,0 +1,4 @@
+previsto,portavel,portavel_com_condicao,falha_silenciosa,total
+portavel,40,0,1,41
+portavel_com_condicao,6,1,0,7
+total,46,1,1,48

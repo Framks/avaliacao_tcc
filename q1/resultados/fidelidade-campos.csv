@@ -1,0 +1,161 @@
+tipo,campo,provedor,direcao,campo_provedor,classe,evidencia,observacao
+Plan,id,pagbank,response,id,sem_perda,pagbank/mapper/PagBankPlanMapper.java:50,
+Plan,id,mercadopago,response,id,sem_perda,mercadopago/mapper/MercadoPagoPlanMapper.java:71,
+Plan,name,pagbank,response,name,sem_perda,pagbank/mapper/PagBankPlanMapper.java:51,
+Plan,name,mercadopago,response,reason,sem_perda,mercadopago/mapper/MercadoPagoPlanMapper.java:72,
+Plan,status,pagbank,response,status,sem_perda,pagbank/mapper/CommonsMapper.java:147-154,ACTIVE/INACTIVE 1:1; valor novo vira UNKNOWN
+Plan,status,mercadopago,response,status,com_perda,mercadopago/mapper/CommonsMapper.java:124-131,inactive e cancelled viram INACTIVE (dois valores do provedor num só)
+Plan,amount,pagbank,response,amount.value/currency,sem_perda,pagbank/mapper/PagBankPlanMapper.java:57-60; pagbank/mapper/CommonsMapper.java:50-61,centavos nos dois; moeda desconhecida vira null (V12)
+Plan,amount,mercadopago,response,auto_recurring.transaction_amount/currency_id,sem_perda,mercadopago/mapper/MercadoPagoPlanMapper.java:80-83; mercadopago/mapper/CommonsMapper.java:48-51,decimal -> centavos com HALF_UP; sem perda para BRL (2 casas)
+Plan,interval,pagbank,response,interval.unit/length,sem_perda,pagbank/mapper/PagBankPlanMapper.java:61-63; pagbank/mapper/CommonsMapper.java:71-79,YEAR -> MONTH x 12 (mesmo período); unidade desconhecida vira null (V12)
+Plan,interval,mercadopago,response,auto_recurring.frequency/frequency_type,sem_perda,mercadopago/mapper/MercadoPagoPlanMapper.java:84-87; mercadopago/mapper/CommonsMapper.java:80-87,days/months 1:1
+Plan,billingCycles,pagbank,response,billing_cycles,sem_perda,pagbank/mapper/PagBankPlanMapper.java:53,
+Plan,billingCycles,mercadopago,response,auto_recurring.repetitions,sem_perda,mercadopago/mapper/MercadoPagoPlanMapper.java:88,
+Plan,trial,pagbank,response,trial.days (se enabled),sem_perda,pagbank/mapper/PagBankPlanMapper.java:64-66,trial desabilitado vira null
+Plan,trial,mercadopago,response,auto_recurring.free_trial,com_perda,mercadopago/mapper/MercadoPagoPlanMapper.java:89-92; mercadopago/mapper/CommonsMapper.java:95-100,teste em meses vira meses x 30 dias (DAYS_PER_MONTH)
+Plan,paymentMethods,pagbank,response,payment_method,com_perda,pagbank/mapper/PagBankPlanMapper.java:54; pagbank/mapper/CommonsMapper.java:83-95,só CREDIT_CARD tem equivalente; BOLETO vira UNKNOWN
+Plan,paymentMethods,mercadopago,response,payment_methods_allowed.payment_types,com_perda,mercadopago/mapper/MercadoPagoPlanMapper.java:74; mercadopago/mapper/CommonsMapper.java:104-119,só credit_card tem equivalente; outros tipos viram UNKNOWN
+Plan,createdAt,pagbank,response,created_at,sem_perda,pagbank/mapper/PagBankPlanMapper.java:55,
+Plan,createdAt,mercadopago,response,date_created,sem_perda,mercadopago/mapper/MercadoPagoPlanMapper.java:75,
+Plan,updatedAt,pagbank,response,updated_at,sem_perda,pagbank/mapper/PagBankPlanMapper.java:56,
+Plan,updatedAt,mercadopago,response,last_modified,sem_perda,mercadopago/mapper/MercadoPagoPlanMapper.java:76,
+CreatePlanRequest,name,pagbank,request,name,sem_perda,pagbank/mapper/PagBankPlanMapper.java:27,
+CreatePlanRequest,name,mercadopago,request,reason,sem_perda,mercadopago/mapper/MercadoPagoPlanMapper.java:35,
+CreatePlanRequest,amount,pagbank,request,amount.value/currency,sem_perda,pagbank/mapper/PagBankPlanMapper.java:28; pagbank/mapper/CommonsMapper.java:45-48,centavos nos dois
+CreatePlanRequest,amount,mercadopago,request,auto_recurring.transaction_amount/currency_id,sem_perda,mercadopago/mapper/MercadoPagoPlanMapper.java:40-41; mercadopago/mapper/CommonsMapper.java:43-46,centavos -> decimal exato
+CreatePlanRequest,interval,pagbank,request,interval.unit/length,sem_perda,pagbank/mapper/PagBankPlanMapper.java:29; pagbank/mapper/CommonsMapper.java:65-68,DAY/MONTH existem nos dois
+CreatePlanRequest,interval,mercadopago,request,auto_recurring.frequency/frequency_type,sem_perda,mercadopago/mapper/MercadoPagoPlanMapper.java:37-38; mercadopago/mapper/CommonsMapper.java:72-78,
+CreatePlanRequest,billingCycles,pagbank,request,billing_cycles,sem_perda,pagbank/mapper/PagBankPlanMapper.java:30,
+CreatePlanRequest,billingCycles,mercadopago,request,auto_recurring.repetitions,sem_perda,mercadopago/mapper/MercadoPagoPlanMapper.java:39,
+CreatePlanRequest,trial,pagbank,request,trial.days + enabled=true,sem_perda,pagbank/mapper/PagBankPlanMapper.java:31; 74-77,
+CreatePlanRequest,trial,mercadopago,request,auto_recurring.free_trial (days),sem_perda,mercadopago/mapper/MercadoPagoPlanMapper.java:42; mercadopago/mapper/CommonsMapper.java:89-92,contrato envia sempre em dias
+CreatePlanRequest,paymentMethods,pagbank,request,payment_method,sem_perda,"pagbank/mapper/PagBankPlanMapper.java:23-25,32; core/RequestValidator.java:130-134",só CREDIT_CARD é aceito no pedido; sem a lista envia só cartão
+CreatePlanRequest,paymentMethods,mercadopago,request,payment_methods_allowed.payment_types,sem_perda,"mercadopago/mapper/MercadoPagoPlanMapper.java:31-33,44; mercadopago/mapper/CommonsMapper.java:108-112",só CREDIT_CARD é aceito no pedido; sem a lista envia só cartão
+UpdatePlanRequest,name,pagbank,request,name,sem_perda,pagbank/mapper/PagBankPlanMapper.java:38,
+UpdatePlanRequest,name,mercadopago,request,reason,sem_perda,mercadopago/mapper/MercadoPagoPlanMapper.java:62,
+UpdatePlanRequest,amount,pagbank,request,amount.value/currency,sem_perda,pagbank/mapper/PagBankPlanMapper.java:39; pagbank/mapper/CommonsMapper.java:45-48,centavos nos dois
+UpdatePlanRequest,amount,mercadopago,request,auto_recurring.transaction_amount/currency_id,sem_perda,mercadopago/mapper/MercadoPagoPlanMapper.java:57-58; mercadopago/mapper/CommonsMapper.java:43-46,centavos -> decimal exato
+UpdatePlanRequest,interval,pagbank,request,interval.unit/length,sem_perda,pagbank/mapper/PagBankPlanMapper.java:40; pagbank/mapper/CommonsMapper.java:65-68,DAY/MONTH existem nos dois
+UpdatePlanRequest,interval,mercadopago,request,auto_recurring.frequency/frequency_type,sem_perda,mercadopago/mapper/MercadoPagoPlanMapper.java:54-55; mercadopago/mapper/CommonsMapper.java:72-78,
+UpdatePlanRequest,billingCycles,pagbank,request,billing_cycles,sem_perda,pagbank/mapper/PagBankPlanMapper.java:41,
+UpdatePlanRequest,billingCycles,mercadopago,request,auto_recurring.repetitions,sem_perda,mercadopago/mapper/MercadoPagoPlanMapper.java:56,
+UpdatePlanRequest,trial,pagbank,request,trial.days + enabled=true,sem_perda,pagbank/mapper/PagBankPlanMapper.java:42; 74-77,
+UpdatePlanRequest,trial,mercadopago,request,auto_recurring.free_trial (days),sem_perda,mercadopago/mapper/MercadoPagoPlanMapper.java:59; mercadopago/mapper/CommonsMapper.java:89-92,contrato envia sempre em dias
+UpdatePlanRequest,paymentMethods,pagbank,request,payment_method,sem_perda,pagbank/mapper/PagBankPlanMapper.java:43; core/RequestValidator.java:130-134,só CREDIT_CARD é aceito no pedido
+UpdatePlanRequest,paymentMethods,mercadopago,request,payment_methods_allowed.payment_types,sem_perda,mercadopago/mapper/MercadoPagoPlanMapper.java:64; mercadopago/mapper/CommonsMapper.java:108-112,só CREDIT_CARD é aceito no pedido
+CreateSubscriptionRequest,planId,pagbank,request,plan.id,sem_perda,pagbank/mapper/PagBankSubscriptionMapper.java:33,
+CreateSubscriptionRequest,planId,mercadopago,request,preapproval_plan_id,sem_perda,mercadopago/mapper/MercadoPagoSubscriptionMapper.java:33,
+CreateSubscriptionRequest,referenceId,pagbank,request,reference_id,sem_perda,pagbank/mapper/PagBankSubscriptionMapper.java:32,obrigatório no PagBank
+CreateSubscriptionRequest,referenceId,mercadopago,request,external_reference,sem_perda,mercadopago/mapper/MercadoPagoSubscriptionMapper.java:34,
+CreateSubscriptionRequest,amount,pagbank,request,amount,sem_perda,pagbank/mapper/PagBankSubscriptionMapper.java:34,
+CreateSubscriptionRequest,amount,mercadopago,request,auto_recurring.transaction_amount/currency_id,sem_perda,"mercadopago/mapper/MercadoPagoSubscriptionMapper.java:37,81-89",
+CreateSubscriptionRequest,paymentMethod,pagbank,request,customer.billing_info[].card.encrypted + payment_method[].card.security_code,sem_perda,pagbank/mapper/PagBankSubscriptionMapper.java:35-36; pagbank/mapper/CommonsMapper.java:98-111,
+CreateSubscriptionRequest,paymentMethod,mercadopago,request,card_token_id,sem_perda,mercadopago/mapper/MercadoPagoSubscriptionMapper.java:36,securityCode não é enviado: o CVV já está dentro do card_token
+CustomerRequest,name,pagbank,request,customer.name,sem_perda,pagbank/mapper/PagBankSubscriptionMapper.java:74,
+CustomerRequest,name,mercadopago,request,—,sem_equivalente,"mercadopago/mapper/MercadoPagoSubscriptionMapper.java:24-25,31-41",não enviado (V2)
+CustomerRequest,email,pagbank,request,customer.email,sem_perda,pagbank/mapper/PagBankSubscriptionMapper.java:75,
+CustomerRequest,email,mercadopago,request,payer_email,sem_perda,mercadopago/mapper/MercadoPagoSubscriptionMapper.java:35,
+CustomerRequest,taxId,pagbank,request,customer.tax_id,sem_perda,pagbank/mapper/PagBankSubscriptionMapper.java:76,
+CustomerRequest,taxId,mercadopago,request,—,sem_equivalente,"mercadopago/mapper/MercadoPagoSubscriptionMapper.java:24-25,31-41",não enviado (V2)
+CustomerRequest,phone,pagbank,request,customer.phones[],sem_perda,"pagbank/mapper/PagBankSubscriptionMapper.java:77,82-84",country/area/number 1:1
+CustomerRequest,phone,mercadopago,request,—,sem_equivalente,"mercadopago/mapper/MercadoPagoSubscriptionMapper.java:24-25,31-41",não enviado (V2)
+UpdateSubscriptionRequest,planId,pagbank,request,plan.id,sem_perda,pagbank/mapper/PagBankSubscriptionMapper.java:42,
+UpdateSubscriptionRequest,planId,mercadopago,request,preapproval_plan_id,sem_perda,mercadopago/mapper/MercadoPagoSubscriptionMapper.java:46,"conversão sem perda, mas o sandbox responde 200 e não aplica a troca (V10)"
+UpdateSubscriptionRequest,amount,pagbank,request,amount,sem_perda,pagbank/mapper/PagBankSubscriptionMapper.java:43,
+UpdateSubscriptionRequest,amount,mercadopago,request,auto_recurring.transaction_amount/currency_id,sem_perda,"mercadopago/mapper/MercadoPagoSubscriptionMapper.java:48,81-89",
+UpdateSubscriptionRequest,paymentMethod,pagbank,request,PUT /customers/{id}/billing_info,sem_perda,pagbank/mapper/PagBankSubscriptionMapper.java:48-50; pagbank/service/PagBankSubscriptionService.java:102-110,operação composta: consulta o assinante e altera o billing_info
+UpdateSubscriptionRequest,paymentMethod,mercadopago,request,card_token_id,sem_perda,mercadopago/mapper/MercadoPagoSubscriptionMapper.java:47,token de uso único: exige nova tokenização
+Subscription,id,pagbank,response,id,sem_perda,pagbank/mapper/PagBankSubscriptionMapper.java:54,
+Subscription,id,mercadopago,response,id,sem_perda,mercadopago/mapper/MercadoPagoSubscriptionMapper.java:55,
+Subscription,referenceId,pagbank,response,reference_id,sem_perda,pagbank/mapper/PagBankSubscriptionMapper.java:55,
+Subscription,referenceId,mercadopago,response,external_reference,sem_perda,mercadopago/mapper/MercadoPagoSubscriptionMapper.java:56,
+Subscription,status,pagbank,response,status,com_perda,pagbank/mapper/CommonsMapper.java:157-168,TRIAL vira ACTIVE e PENDING_ACTION vira PENDING
+Subscription,status,mercadopago,response,status,sem_perda,mercadopago/mapper/CommonsMapper.java:133-143,authorized/pending/paused/cancelled/finished 1:1
+Subscription,amount,pagbank,response,amount,sem_perda,pagbank/mapper/PagBankSubscriptionMapper.java:57,
+Subscription,amount,mercadopago,response,auto_recurring.transaction_amount/currency_id,sem_perda,mercadopago/mapper/MercadoPagoSubscriptionMapper.java:58,
+Subscription,plan,pagbank,response,plan.id/name,sem_perda,pagbank/mapper/PagBankSubscriptionMapper.java:58; pagbank/mapper/CommonsMapper.java:135-138,
+Subscription,plan,mercadopago,response,preapproval_plan_id + reason,com_perda,mercadopago/mapper/MercadoPagoSubscriptionMapper.java:59-61,"name vem do reason da assinatura, copiado do plano na criação; não acompanha renomeação do plano"
+Subscription,customer,pagbank,response,customer.id/name/email,sem_perda,pagbank/mapper/PagBankSubscriptionMapper.java:59; pagbank/mapper/CommonsMapper.java:140-143,
+Subscription,customer,mercadopago,response,payer_id + payer_email,com_perda,"mercadopago/mapper/MercadoPagoSubscriptionMapper.java:62,76-78",name sempre null; payer_email volta vazio e vira null
+Subscription,paymentMethod,pagbank,response,payment_method[0],com_perda,pagbank/mapper/PagBankSubscriptionMapper.java:60; pagbank/mapper/CommonsMapper.java:113-131,só o primeiro meio; tipo que não é cartão vira UNKNOWN
+Subscription,paymentMethod,mercadopago,response,card_id + payment_method_id,com_perda,"mercadopago/mapper/MercadoPagoSubscriptionMapper.java:63,92-98",só a bandeira; lastDigits sem equivalente
+Subscription,nextInvoiceAt,pagbank,response,next_invoice_at,sem_perda,pagbank/mapper/PagBankSubscriptionMapper.java:61; pagbank/mapper/CommonsMapper.java:200-207,"data; se vier com hora, a hora é descartada"
+Subscription,nextInvoiceAt,mercadopago,response,next_payment_date,com_perda,mercadopago/mapper/MercadoPagoSubscriptionMapper.java:64; mercadopago/mapper/CommonsMapper.java:173-180,data e hora -> só a data
+Subscription,expAt,pagbank,response,exp_at,sem_perda,pagbank/mapper/PagBankSubscriptionMapper.java:62; pagbank/mapper/CommonsMapper.java:200-207,"data; se vier com hora, a hora é descartada"
+Subscription,expAt,mercadopago,response,auto_recurring.end_date,com_perda,mercadopago/mapper/MercadoPagoSubscriptionMapper.java:65; mercadopago/mapper/CommonsMapper.java:173-180,data e hora -> só a data
+Subscription,createdAt,pagbank,response,created_at,sem_perda,pagbank/mapper/PagBankSubscriptionMapper.java:63,
+Subscription,createdAt,mercadopago,response,date_created,sem_perda,mercadopago/mapper/MercadoPagoSubscriptionMapper.java:66,
+Subscription,updatedAt,pagbank,response,updated_at,sem_perda,pagbank/mapper/PagBankSubscriptionMapper.java:64,
+Subscription,updatedAt,mercadopago,response,last_modified,sem_perda,mercadopago/mapper/MercadoPagoSubscriptionMapper.java:67,
+Invoice,id,pagbank,response,id,sem_perda,pagbank/mapper/PagBankInvoiceMapper.java:17,
+Invoice,id,mercadopago,response,id (authorized_payment),sem_perda,mercadopago/mapper/MercadoPagoInvoiceMapper.java:30,
+Invoice,status,pagbank,response,status,com_perda,pagbank/mapper/CommonsMapper.java:175-182,OVERDUE vira UNPAID (V9)
+Invoice,status,mercadopago,response,status + payment.status,com_perda,mercadopago/mapper/CommonsMapper.java:150-157,scheduled/recycling/processed sem aprovação viram UNPAID (V9)
+Invoice,occurrence,pagbank,response,occurrence,sem_perda,pagbank/mapper/PagBankInvoiceMapper.java:19,
+Invoice,occurrence,mercadopago,response,—,sem_equivalente,mercadopago/mapper/MercadoPagoInvoiceMapper.java:23-26,fica null
+Invoice,amount,pagbank,response,amount,sem_perda,pagbank/mapper/PagBankInvoiceMapper.java:20,
+Invoice,amount,mercadopago,response,transaction_amount/currency_id,sem_perda,mercadopago/mapper/MercadoPagoInvoiceMapper.java:32,
+Invoice,subscriptionId,pagbank,response,subscription.id,sem_perda,pagbank/mapper/PagBankInvoiceMapper.java:21,
+Invoice,subscriptionId,mercadopago,response,preapproval_id,sem_perda,mercadopago/mapper/MercadoPagoInvoiceMapper.java:33,
+Invoice,plan,pagbank,response,plan.id/name,sem_perda,pagbank/mapper/PagBankInvoiceMapper.java:22,
+Invoice,plan,mercadopago,response,—,sem_equivalente,mercadopago/mapper/MercadoPagoInvoiceMapper.java:23-26,fica null; obter pela assinatura
+Invoice,customer,pagbank,response,customer.id/name/email,sem_perda,pagbank/mapper/PagBankInvoiceMapper.java:23,
+Invoice,customer,mercadopago,response,payer_id,com_perda,mercadopago/mapper/MercadoPagoInvoiceMapper.java:34,só o id; name e email null
+Invoice,createdAt,pagbank,response,created_at,sem_perda,pagbank/mapper/PagBankInvoiceMapper.java:24,
+Invoice,createdAt,mercadopago,response,date_created,sem_perda,mercadopago/mapper/MercadoPagoInvoiceMapper.java:35,
+Invoice,updatedAt,pagbank,response,updated_at,sem_perda,pagbank/mapper/PagBankInvoiceMapper.java:25,
+Invoice,updatedAt,mercadopago,response,last_modified,sem_perda,mercadopago/mapper/MercadoPagoInvoiceMapper.java:36,
+Payment,id,pagbank,response,id,sem_perda,pagbank/mapper/PagBankInvoiceMapper.java:33,
+Payment,id,mercadopago,response,id,sem_perda,mercadopago/mapper/MercadoPagoInvoiceMapper.java:53,
+Payment,status,pagbank,response,status,sem_perda,pagbank/mapper/CommonsMapper.java:185-195,DENIED vira DECLINED; valores observados 1:1
+Payment,status,mercadopago,response,status,com_perda,mercadopago/mapper/CommonsMapper.java:159-168,pending/in_process/authorized viram PENDING; refunded/charged_back viram REFUNDED
+Payment,invoiceId,pagbank,response,invoice.id,sem_perda,pagbank/mapper/PagBankInvoiceMapper.java:35,
+Payment,invoiceId,mercadopago,response,—,sem_equivalente,"mercadopago/mapper/MercadoPagoInvoiceMapper.java:40-47,50-55",null em getPayment e na busca geral; preenchido só em listPayments(invoiceId) por composição
+Payment,amount,pagbank,response,invoice.amount,com_perda,"pagbank/mapper/PagBankInvoiceMapper.java:29,36",o pagamento não traz valor; usa o valor da fatura
+Payment,amount,mercadopago,response,transaction_amount/currency_id,sem_perda,mercadopago/mapper/MercadoPagoInvoiceMapper.java:56,
+Payment,paymentMethod,pagbank,response,payment_method,com_perda,pagbank/mapper/PagBankInvoiceMapper.java:37; pagbank/mapper/CommonsMapper.java:113-126,tipo que não é cartão vira UNKNOWN
+Payment,paymentMethod,mercadopago,response,payment_type_id + payment_method_id + card.last_four_digits,com_perda,"mercadopago/mapper/MercadoPagoInvoiceMapper.java:57,77-86",tipo que não é credit_card vira UNKNOWN
+Payment,customer,pagbank,response,customer.id/name/email,sem_perda,pagbank/mapper/PagBankInvoiceMapper.java:38,
+Payment,customer,mercadopago,response,payer.id/email,com_perda,mercadopago/mapper/MercadoPagoInvoiceMapper.java:58,name null
+Payment,createdAt,pagbank,response,created_at,sem_perda,pagbank/mapper/PagBankInvoiceMapper.java:39,
+Payment,createdAt,mercadopago,response,date_created,sem_perda,mercadopago/mapper/MercadoPagoInvoiceMapper.java:59,
+Payment,updatedAt,pagbank,response,updated_at,sem_perda,pagbank/mapper/PagBankInvoiceMapper.java:40,
+Payment,updatedAt,mercadopago,response,date_last_updated,sem_perda,mercadopago/mapper/MercadoPagoInvoiceMapper.java:60,
+TokenizeCardRequest,number,pagbank,request,payload cifrado (campo 1),sem_perda,pagbank/mapper/PagBankCardMapper.java:24,
+TokenizeCardRequest,number,mercadopago,request,card_number,sem_perda,mercadopago/mapper/MercadoPagoCardMapper.java:21,
+TokenizeCardRequest,securityCode,pagbank,request,payload cifrado (campo 2),sem_perda,pagbank/mapper/PagBankCardMapper.java:25,
+TokenizeCardRequest,securityCode,mercadopago,request,security_code,sem_perda,mercadopago/mapper/MercadoPagoCardMapper.java:24,
+TokenizeCardRequest,expMonth,pagbank,request,"payload cifrado (campo 3, MM)",sem_perda,pagbank/mapper/PagBankCardMapper.java:26,
+TokenizeCardRequest,expMonth,mercadopago,request,expiration_month,sem_perda,mercadopago/mapper/MercadoPagoCardMapper.java:22,
+TokenizeCardRequest,expYear,pagbank,request,payload cifrado (campo 4),sem_perda,pagbank/mapper/PagBankCardMapper.java:27,
+TokenizeCardRequest,expYear,mercadopago,request,expiration_year,sem_perda,mercadopago/mapper/MercadoPagoCardMapper.java:23,
+TokenizeCardRequest,holderName,pagbank,request,payload cifrado (campo 5),com_perda,"pagbank/mapper/PagBankCardMapper.java:28,43-49","até 30 caracteres, sem acentos, só letras e espaços"
+TokenizeCardRequest,holderName,mercadopago,request,cardholder.name,sem_perda,mercadopago/mapper/MercadoPagoCardMapper.java:26,
+TokenizeCardRequest,holderTaxId,pagbank,request,—,sem_equivalente,pagbank/mapper/PagBankCardMapper.java:20,não faz parte do cartão criptografado (V3)
+TokenizeCardRequest,holderTaxId,mercadopago,request,cardholder.identification,sem_perda,mercadopago/mapper/MercadoPagoCardMapper.java:27-30,"tipo deduzido pelo tamanho: 11 dígitos CPF, 14 CNPJ"
+Card,token,pagbank,response,cartão criptografado (gerado localmente),sem_perda,pagbank/mapper/PagBankCardMapper.java:36,
+Card,token,mercadopago,response,id (card_token),sem_perda,mercadopago/mapper/MercadoPagoCardMapper.java:38,
+Card,securityCode,pagbank,response,CVV do pedido,sem_perda,pagbank/mapper/PagBankCardMapper.java:37,mantido porque o PagBank exige o CVV junto do cartão
+Card,securityCode,mercadopago,response,—,sem_equivalente,mercadopago/mapper/MercadoPagoCardMapper.java:35-41,fica vazio: o CVV está dentro do token
+Card,lastDigits,pagbank,response,derivado do número do pedido,sem_perda,pagbank/mapper/PagBankCardMapper.java:38,
+Card,lastDigits,mercadopago,response,last_four_digits,sem_perda,mercadopago/mapper/MercadoPagoCardMapper.java:39,
+Card,brand,pagbank,response,—,sem_equivalente,pagbank/mapper/PagBankCardMapper.java:33-40,não preenchido em tokenize
+Card,brand,mercadopago,response,—,sem_equivalente,mercadopago/mapper/MercadoPagoCardMapper.java:36-41,o card_token não traz bandeira
+PlanFilter,status,pagbank,request,status,sem_perda,pagbank/service/PagBankPlanService.java:62; pagbank/mapper/PagBankFilterMapper.java:22-28,nomes iguais; suporte do filtro na listagem não confirmado no Javadoc (PlanFilter.java:10-12)
+PlanFilter,status,mercadopago,request,status,com_perda,mercadopago/service/MercadoPagoPlanService.java:67; mercadopago/mapper/MercadoPagoFilterMapper.java:27-34,INACTIVE vira só cancelled; planos com status inactive ficam fora
+PlanFilter,query,pagbank,request,reference_id,com_perda,pagbank/service/PagBankPlanService.java:63,"comparação com identificador, não busca textual (V4)"
+PlanFilter,query,mercadopago,request,q,sem_perda,mercadopago/service/MercadoPagoPlanService.java:68,busca textual
+SubscriptionFilter,status,pagbank,request,status,sem_perda,pagbank/service/PagBankSubscriptionService.java:79; pagbank/mapper/PagBankFilterMapper.java:22-28,
+SubscriptionFilter,status,mercadopago,request,status,com_perda,mercadopago/service/MercadoPagoSubscriptionService.java:76; mercadopago/mapper/MercadoPagoFilterMapper.java:36-47,OVERDUE e EXPIRED recusados (V5)
+SubscriptionFilter,query,pagbank,request,q,sem_perda,pagbank/service/PagBankSubscriptionService.java:80,campos pesquisados não verificados
+SubscriptionFilter,query,mercadopago,request,q,sem_perda,mercadopago/service/MercadoPagoSubscriptionService.java:77,campos pesquisados não verificados
+SubscriptionFilter,referenceId,pagbank,request,reference_id,sem_perda,pagbank/service/PagBankSubscriptionService.java:81,
+SubscriptionFilter,referenceId,mercadopago,request,external_reference,sem_perda,mercadopago/service/MercadoPagoSubscriptionService.java:78,
+PaymentFilter,status,pagbank,request,status,sem_perda,pagbank/service/PagBankInvoiceService.java:109; pagbank/mapper/PagBankFilterMapper.java:31-34,DECLINED vira DENIED
+PaymentFilter,status,mercadopago,request,status,com_perda,mercadopago/service/MercadoPagoInvoiceService.java:110; mercadopago/mapper/MercadoPagoFilterMapper.java:50-60,UNPAID recusado (V6); REFUNDED vira só refunded (charged_back fica fora)
+PaymentFilter,createdFrom/createdUntil,pagbank,request,created_at_start/created_at_end,com_perda,pagbank/service/PagBankInvoiceService.java:110-111; pagbank/mapper/PagBankFilterMapper.java:37-40; pagbank/validator/PaymentFilterValidator.java:21-36,só a data (hora descartada); no máximo 90 dias (V7)
+PaymentFilter,createdFrom/createdUntil,mercadopago,request,range=date_created + begin_date/end_date,sem_perda,mercadopago/service/MercadoPagoInvoiceService.java:111-115; mercadopago/mapper/MercadoPagoFilterMapper.java:63-66,data e hora com milissegundos e fuso
+PageOptions,offset,pagbank,request,offset,sem_perda,core/QueryParams.java:47,
+PageOptions,limit,pagbank,request,limit,sem_perda,core/QueryParams.java:48,
+PageOptions,offset,mercadopago,request,offset,sem_perda,core/QueryParams.java:47,
+PageOptions,limit,mercadopago,request,limit,sem_perda,core/QueryParams.java:48,

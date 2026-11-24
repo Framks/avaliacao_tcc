@@ -1,0 +1,20 @@
+servico,metodo,id_csv,observacao
+PlanService,create,4,
+PlanService,get,5,
+PlanService,list,6,Filtros status e query; query tem significado diferente por provedor (V4)
+PlanService,update,7,
+PlanService,activate,8,
+PlanService,deactivate,9,
+SubscriptionService,create,15,No PagBank também cria o assinante
+SubscriptionService,get,16,
+SubscriptionService,list,17,
+SubscriptionService,update,18;14;22,"Um método cobre três linhas do CSV: valor (18), meio de pagamento (14) e troca de plano (22)"
+SubscriptionService,suspend,19,
+SubscriptionService,cancel,21,
+SubscriptionService,activate,20,
+InvoiceService,getInvoice,30,
+InvoiceService,getPayment,35,
+InvoiceService,listPayments(invoiceId; filter),33,
+InvoiceService,listPayments(pageOptions; filter),36,
+InvoiceService,listInvoiceBySubscription,32,
+CardService,tokenize,3,

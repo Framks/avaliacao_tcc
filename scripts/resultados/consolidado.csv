@@ -1,0 +1,25 @@
+caso,operacao,pagbank_previsto,pagbank_execucao_1,pagbank_execucao_2,pagbank_execucao_3,pagbank_final,mercado_pago_previsto,mercado_pago_execucao_1,mercado_pago_execucao_2,mercado_pago_execucao_3,mercado_pago_final
+1,Plano: criar,portavel,portavel,portavel,portavel,portavel,portavel,portavel,portavel,portavel,portavel
+2,Plano: consultar,portavel,portavel,portavel,portavel,portavel,portavel,portavel,portavel,portavel,portavel
+3,Plano: listar,portavel,portavel,portavel,portavel,portavel,portavel,portavel,portavel,portavel,portavel
+4,Plano: listar com filtro de estado,portavel,portavel,portavel,portavel,portavel,portavel,portavel,portavel,portavel,portavel
+5,Plano: atualizar,portavel,portavel,portavel,portavel,portavel,portavel,portavel,portavel,portavel,portavel
+6,Plano: inativar,portavel,portavel,portavel,portavel,portavel,portavel,portavel,portavel,portavel,portavel
+7,Plano: ativar,portavel,portavel,portavel,portavel,portavel,portavel,portavel,portavel,portavel,portavel
+8,Cartão: tokenizar,portavel,portavel,portavel,portavel,portavel,portavel,portavel,portavel,portavel,portavel
+9,Assinatura: criar,portavel,portavel,portavel,portavel,portavel,portavel,portavel,portavel,portavel,portavel
+10,Assinatura: consultar,portavel,portavel,portavel,portavel,portavel,portavel,portavel,portavel,portavel,portavel
+11,Assinatura: listar,portavel,portavel,portavel,portavel,portavel,portavel,portavel,portavel,portavel,portavel
+12,Assinatura: listar com filtro de referência,portavel,portavel,portavel,portavel,portavel,portavel,falha_silenciosa,falha_silenciosa,falha_silenciosa,falha_silenciosa
+13,Assinatura: listar com filtro de estado,portavel,portavel,portavel,portavel,portavel,portavel,portavel,portavel,portavel,portavel
+14,Assinatura: atualizar o valor,portavel,portavel,portavel,portavel,portavel,portavel,portavel,portavel,portavel,portavel
+15,Assinatura: suspender,portavel,portavel,portavel,portavel,portavel,portavel,portavel,portavel,portavel,portavel
+16,Assinatura: reativar,portavel,portavel,portavel,portavel,portavel,portavel,portavel,portavel,portavel,portavel
+17,Assinatura: cancelar,portavel,portavel,portavel,portavel,portavel,portavel,portavel,portavel,portavel,portavel
+18,Faturas da assinatura,portavel,portavel,portavel,portavel,portavel,portavel_com_condicao,portavel_com_condicao,portavel_com_condicao,portavel_com_condicao,portavel_com_condicao
+19,Fatura: consultar,portavel,portavel,portavel,portavel,portavel,portavel_com_condicao,portavel,portavel,portavel,portavel
+20,Pagamentos da fatura,portavel,portavel,portavel,portavel,portavel,portavel_com_condicao,portavel,portavel,portavel,portavel
+21,Pagamento: consultar,portavel,portavel,portavel,portavel,portavel,portavel,portavel,portavel,portavel,portavel
+22,Pagamentos: listar,portavel,portavel,portavel,portavel,portavel,portavel_com_condicao,portavel,portavel,portavel,portavel
+23,Pagamentos: listar em um intervalo de datas,portavel_com_condicao,portavel,portavel,portavel,portavel,portavel_com_condicao,portavel,portavel,portavel,portavel
+24,Pagamentos: listar com filtro de estado,portavel,portavel,portavel,portavel,portavel,portavel_com_condicao,portavel,portavel,portavel,portavel

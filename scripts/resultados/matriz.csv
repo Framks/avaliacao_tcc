@@ -1,0 +1,25 @@
+caso,operacao,pagbank,mercado_pago
+1,Plano: criar,portavel,portavel
+2,Plano: consultar,portavel,portavel
+3,Plano: listar,portavel,portavel
+4,Plano: listar com filtro de estado,portavel,portavel
+5,Plano: atualizar,portavel,portavel
+6,Plano: inativar,portavel,portavel
+7,Plano: ativar,portavel,portavel
+8,Cartão: tokenizar,portavel,portavel
+9,Assinatura: criar,portavel,portavel
+10,Assinatura: consultar,portavel,portavel
+11,Assinatura: listar,portavel,portavel
+12,Assinatura: listar com filtro de referência,portavel,falha_silenciosa
+13,Assinatura: listar com filtro de estado,portavel,portavel
+14,Assinatura: atualizar o valor,portavel,portavel
+15,Assinatura: suspender,portavel,portavel
+16,Assinatura: reativar,portavel,portavel
+17,Assinatura: cancelar,portavel,portavel
+18,Faturas da assinatura,portavel,portavel_com_condicao
+19,Fatura: consultar,portavel,portavel
+20,Pagamentos da fatura,portavel,portavel
+21,Pagamento: consultar,portavel,portavel
+22,Pagamentos: listar,portavel,portavel
+23,Pagamentos: listar em um intervalo de datas,portavel,portavel
+24,Pagamentos: listar com filtro de estado,portavel,portavel

@@ -1,0 +1,7 @@
+classe,pagbank,pagbank_pct,mercado_pago,mercado_pago_pct
+portavel,24,100.0,22,91.7
+portavel_com_condicao,0,0.0,1,4.2
+recusada,0,0.0,0,0.0
+falha,0,0.0,0,0.0
+falha_silenciosa,0,0.0,1,4.2
+total,24,100.0,24,100.0

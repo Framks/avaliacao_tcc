@@ -1,0 +1,45 @@
+id_csv,dominio,operacao,equivalencia,no_contrato,metodo_contrato,criterio_decisivo,justificativa
+1,seguranca,gerar chave pública,específica,nao,,1,Só o PagBank tem chave pública de criptografia; o Mercado Pago não tem recurso equivalente
+2,seguranca,consultar chave pública,específica,nao,,1,"Só o PagBank tem chave pública; o adaptador PagBank a consulta internamente em card().tokenize (PagBankCardService:61-66), sem expô-la no contrato"
+3,cartao,tokenizar cartão,indireta,sim,CardService.tokenize,1,"Intenção equivalente (gerar token de cartão para cobrança recorrente): PagBank criptografa localmente com a chave pública, Mercado Pago cria card_token pela API"
+4,planos,criar plano,direta,sim,PlanService.create,1,Intenção e recurso equivalentes nos dois provedores
+5,planos,consultar plano,direta,sim,PlanService.get,1,Intenção e recurso equivalentes nos dois provedores
+6,planos,listar ou pesquisar planos,direta,sim,PlanService.list,1,Intenção equivalente; paginação e filtros convertidos pelo adaptador
+7,planos,atualizar plano,direta,sim,PlanService.update,1,Intenção equivalente; atualização parcial nos dois
+8,planos,ativar plano,indireta,sim,PlanService.activate,1,Intenção equivalente; no Mercado Pago o estado muda pelo PUT do plano
+9,planos,inativar plano,indireta,sim,PlanService.deactivate,1,Intenção equivalente; no Mercado Pago o estado muda pelo PUT do plano
+10,assinantes,criar assinante,específica,nao,,1,Mercado Pago não tem assinante como recurso do produto de assinaturas; o assinante é criado junto da assinatura (CreateSubscriptionRequest.customer). Customer removido do contrato em 303c9be
+11,assinantes,consultar assinante,específica,nao,,1,Recurso próprio do PagBank; o assinante aparece no contrato só como CustomerReference
+12,assinantes,listar assinantes,específica,nao,,1,Recurso próprio do PagBank
+13,assinantes,atualizar assinante,específica,nao,,1,Recurso próprio do PagBank
+14,assinantes,atualizar meio de pagamento,indireta,sim,SubscriptionService.update (paymentMethod),1,"Intenção equivalente (trocar o cartão da assinatura); PagBank altera no assinante, Mercado Pago na assinatura. Absorvida pelo adaptador no update da assinatura"
+15,assinaturas,criar assinatura,direta,sim,SubscriptionService.create,1,Intenção equivalente; os dois vinculam a assinatura a um plano
+16,assinaturas,consultar assinatura,direta,sim,SubscriptionService.get,1,Intenção e recurso equivalentes
+17,assinaturas,listar ou pesquisar assinaturas,direta,sim,SubscriptionService.list,1,Intenção equivalente; filtros sem equivalente recusados antes da chamada
+18,assinaturas,atualizar assinatura,direta,sim,SubscriptionService.update (amount),1,Intenção equivalente (alterar valor da assinatura)
+19,assinaturas,pausar assinatura,indireta,sim,SubscriptionService.suspend,1,Intenção equivalente; Mercado Pago usa status paused
+20,assinaturas,reativar assinatura,indireta,sim,SubscriptionService.activate,1,Intenção equivalente; Mercado Pago usa status authorized
+21,assinaturas,cancelar assinatura,indireta,sim,SubscriptionService.cancel,1,Intenção equivalente; Mercado Pago usa status cancelled
+22,assinaturas,alterar plano,direta,sim,SubscriptionService.update (planId),1,Intenção equivalente no mapeamento; no Mercado Pago o sandbox responde 2xx e mantém o plano antigo (ver V10 em violacoes.md)
+23,assinaturas,exportar assinaturas,específica,nao,,1,Recurso próprio do Mercado Pago
+24,assinaturas,remover cupom,específica,nao,,1,Cupom é recurso próprio do PagBank; CouponService removido do contrato em a2285db
+25,cupons,criar cupom,específica,nao,,1,Recurso próprio do PagBank
+26,cupons,consultar cupom,específica,nao,,1,Recurso próprio do PagBank
+27,cupons,listar cupons,específica,nao,,1,Recurso próprio do PagBank
+28,cupons,ativar cupom,específica,nao,,1,Recurso próprio do PagBank
+29,cupons,inativar cupom,específica,nao,,1,Recurso próprio do PagBank
+30,faturas,consultar fatura,direta,sim,InvoiceService.getInvoice,1,Fatura (PagBank invoice) equivale ao authorized_payment do Mercado Pago no nível funcional
+31,faturas,listar faturas,específica,nao,,1,"PagBank não expõe listagem geral de faturas, só por assinatura"
+32,faturas,listar faturas de assinatura,indireta,sim,InvoiceService.listInvoiceBySubscription,1,Intenção equivalente; Mercado Pago filtra por preapproval_id
+33,faturas,listar pagamentos de fatura,indireta,sim,"InvoiceService.listPayments(invoiceId, filter)",1,Intenção equivalente; Mercado Pago atendido por composição (fatura -> pagamento)
+34,faturas,retentar cobrança manualmente,específica,nao,,1,Só o PagBank expõe retentativa manual; o Mercado Pago faz retentativas automáticas
+35,pagamentos,consultar pagamento,indireta,sim,InvoiceService.getPayment,1,Intenção e recurso equivalentes
+36,pagamentos,listar pagamentos,indireta,sim,"InvoiceService.listPayments(pageOptions, filter)",1,Intenção equivalente; no Mercado Pago a busca traz também pagamentos que não são de assinatura (ver V8 em violacoes.md)
+37,estornos,criar estorno,específica,nao,,1,Estorno não faz parte do produto de assinaturas do Mercado Pago
+38,estornos,consultar estorno,específica,nao,,1,Idem criar estorno
+39,estornos,listar estornos de pagamento,específica,nao,,1,Idem criar estorno
+40,preferencias,consultar retentativas,específica,nao,,1,Mercado Pago não expõe configuração equivalente
+41,preferencias,alterar retentativas,específica,nao,,1,Mercado Pago não expõe configuração equivalente
+42,preferencias,consultar notificações,específica,nao,,1,Recurso próprio do PagBank
+43,preferencias,alterar notificações,específica,nao,,1,Recurso próprio do PagBank
+44,notificacoes,receber eventos,direta,nao,,3,"Classificada como direta, mas é uma chamada de entrada (o provedor chama a URL do integrador) e a biblioteca é só cliente HTTP; payloads e validação de assinatura são próprios de cada provedor, então não há implementação honesta comum no escopo atual (trabalho futuro)"

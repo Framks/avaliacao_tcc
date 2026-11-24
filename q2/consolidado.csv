@@ -1,0 +1,49 @@
+caso,operacao,provedor,previsto,execucao_1,execucao_2,execucao_3,classe_final,concorda,mediana_tempo_ms
+1,plan.create,PAGBANK,portavel,portavel,portavel,portavel,portavel,sim,3571
+1,plan.create,MERCADO_PAGO,portavel,portavel,portavel,portavel,portavel,sim,1029
+2,plan.get,PAGBANK,portavel,portavel,portavel,portavel,portavel,sim,2797
+2,plan.get,MERCADO_PAGO,portavel,portavel,portavel,portavel,portavel,sim,163
+3,plan.list,PAGBANK,portavel,portavel,portavel,portavel,portavel,sim,3044
+3,plan.list,MERCADO_PAGO,portavel,portavel,portavel,portavel,portavel,sim,205
+4,plan.list (filtro status),PAGBANK,portavel,portavel,portavel,portavel,portavel,sim,2827
+4,plan.list (filtro status),MERCADO_PAGO,portavel,portavel,portavel,portavel,portavel,sim,198
+5,plan.update,PAGBANK,portavel,portavel,portavel,portavel,portavel,sim,2974
+5,plan.update,MERCADO_PAGO,portavel,portavel,portavel,portavel,portavel,sim,347
+6,plan.deactivate,PAGBANK,portavel,portavel,portavel,portavel,portavel,sim,6038
+6,plan.deactivate,MERCADO_PAGO,portavel,portavel,portavel,portavel,portavel,sim,437
+7,plan.activate,PAGBANK,portavel,portavel,portavel,portavel,portavel,sim,5181
+7,plan.activate,MERCADO_PAGO,portavel,portavel,portavel,portavel,portavel,sim,451
+8,card.tokenize,PAGBANK,portavel,portavel,portavel,portavel,portavel,sim,2746
+8,card.tokenize,MERCADO_PAGO,portavel,portavel,portavel,portavel,portavel,sim,169
+9,subscription.create,PAGBANK,portavel,portavel,portavel,portavel,portavel,sim,12746
+9,subscription.create,MERCADO_PAGO,portavel,portavel,portavel,portavel,portavel,sim,1752
+10,subscription.get,PAGBANK,portavel,portavel,portavel,portavel,portavel,sim,2703
+10,subscription.get,MERCADO_PAGO,portavel,portavel,portavel,portavel,portavel,sim,180
+11,subscription.list,PAGBANK,portavel,portavel,portavel,portavel,portavel,sim,3466
+11,subscription.list,MERCADO_PAGO,portavel,portavel,portavel,portavel,portavel,sim,179
+12,subscription.list (filtro reference),PAGBANK,portavel,portavel,portavel,portavel,portavel,sim,3168
+12,subscription.list (filtro reference),MERCADO_PAGO,portavel,falha_silenciosa,falha_silenciosa,falha_silenciosa,falha_silenciosa,nao,163
+13,subscription.list (filtro status),PAGBANK,portavel,portavel,portavel,portavel,portavel,sim,2969
+13,subscription.list (filtro status),MERCADO_PAGO,portavel,portavel,portavel,portavel,portavel,sim,151
+14,subscription.update (valor),PAGBANK,portavel,portavel,portavel,portavel,portavel,sim,5626
+14,subscription.update (valor),MERCADO_PAGO,portavel,portavel,portavel,portavel,portavel,sim,439
+15,subscription.suspend,PAGBANK,portavel,portavel,portavel,portavel,portavel,sim,5933
+15,subscription.suspend,MERCADO_PAGO,portavel,portavel,portavel,portavel,portavel,sim,441
+16,subscription.activate,PAGBANK,portavel,portavel,portavel,portavel,portavel,sim,5426
+16,subscription.activate,MERCADO_PAGO,portavel,portavel,portavel,portavel,portavel,sim,429
+17,subscription.cancel,PAGBANK,portavel,portavel,portavel,portavel,portavel,sim,6245
+17,subscription.cancel,MERCADO_PAGO,portavel,portavel,portavel,portavel,portavel,sim,444
+18,invoice.listInvoiceBySubscription,PAGBANK,portavel,portavel,portavel,portavel,portavel,sim,2517
+18,invoice.listInvoiceBySubscription,MERCADO_PAGO,portavel_com_condicao,portavel_com_condicao,portavel_com_condicao,portavel_com_condicao,portavel_com_condicao,sim,176
+19,invoice.getInvoice,PAGBANK,portavel,portavel,portavel,portavel,portavel,sim,2452
+19,invoice.getInvoice,MERCADO_PAGO,portavel_com_condicao,portavel,portavel,portavel,portavel,nao,153
+20,invoice.listPayments (da fatura),PAGBANK,portavel,portavel,portavel,portavel,portavel,sim,2666
+20,invoice.listPayments (da fatura),MERCADO_PAGO,portavel_com_condicao,portavel,portavel,portavel,portavel,nao,318
+21,invoice.getPayment,PAGBANK,portavel,portavel,portavel,portavel,portavel,sim,2559
+21,invoice.getPayment,MERCADO_PAGO,portavel,portavel,portavel,portavel,portavel,sim,153
+22,invoice.listPayments (geral),PAGBANK,portavel,portavel,portavel,portavel,portavel,sim,3172
+22,invoice.listPayments (geral),MERCADO_PAGO,portavel_com_condicao,portavel,portavel,portavel,portavel,nao,364
+23,invoice.listPayments (intervalo de datas),PAGBANK,portavel_com_condicao,portavel,portavel,portavel,portavel,nao,2733
+23,invoice.listPayments (intervalo de datas),MERCADO_PAGO,portavel_com_condicao,portavel,portavel,portavel,portavel,nao,295
+24,invoice.listPayments (filtro status),PAGBANK,portavel,portavel,portavel,portavel,portavel,sim,3172
+24,invoice.listPayments (filtro status),MERCADO_PAGO,portavel_com_condicao,portavel,portavel,portavel,portavel,nao,276

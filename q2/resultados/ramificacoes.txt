@@ -1,0 +1,24 @@
+Ramificações sobre o provedor no cenário da Q2
+data: 2026-10-27T18:07:48-03:00
+arquivos analisados (9): Casos.java, Classe.java, Contexto.java, Dados.java, EvaluationScenario.java, Fixtures.java, Oraculo.java, Registro.java, Verificacao.java
+
+ramificações sobre o provedor no fluxo: 0
+
+outras menções ao provedor no fluxo, sem condicional (9):
+  EvaluationScenario.java:51: String provedor = System.getenv(Fixtures.VARIAVEL_PROVEDOR).trim().toUpperCase(Locale.ROOT);
+  EvaluationScenario.java:54: Path arquivo = RESULTADOS.resolve(String.format("execucao-%d-%s-%s.csv", execucao, fixtures.nome(), LocalDate.now()));
+  EvaluationScenario.java:66: Registro.Linha linha = executar(caso, recurrence, contexto, execucao, provedor, versaoSdk);
+  EvaluationScenario.java:77: int execucao, String provedor, String versaoSdk) throws InterruptedException {
+  EvaluationScenario.java:81: return new Registro.Linha(data, execucao, provedor, versaoSdk, caso.numero(), caso.operacao(),
+  EvaluationScenario.java:135: return new Registro.Linha(data, execucao, provedor, versaoSdk, caso.numero(), caso.operacao(), classe,
+  Registro.java:22: "data", "execucao", "provedor", "versao_sdk", "caso", "operacao", "classe",
+  Registro.java:25: record Linha(String data, int execucao, String provedor, String versaoSdk, int caso, String operacao,
+  Registro.java:29: return List.of(data, String.valueOf(execucao), provedor, versaoSdk, String.valueOf(caso), operacao,
+
+carregamento de fixtures (dado de ambiente de teste, fora da métrica):
+  Fixtures.java:23: static final String VARIAVEL_PROVEDOR = "RECURRENCE_PROVIDER";
+  Fixtures.java:34: String provedor = System.getenv(VARIAVEL_PROVEDOR);
+  Fixtures.java:35: if (provedor == null || provedor.isBlank()) {
+  Fixtures.java:36: throw new IllegalStateException("variável " + VARIAVEL_PROVEDOR + " ausente");
+  Fixtures.java:38: String nome = provedor.trim().toLowerCase(Locale.ROOT).replace("_", "");
+  Fixtures.java:44: throw new IllegalStateException("fixtures não encontradas para " + provedor + ": " + arquivo, e);

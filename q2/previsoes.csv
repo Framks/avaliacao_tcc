@@ -1,0 +1,25 @@
+caso,servico,operacao_contrato,id_csv,equivalencia_csv,previsto_pagbank,previsto_mercadopago
+1,Plan,create,4,direta,portavel,portavel
+2,Plan,get,5,direta,portavel,portavel
+3,Plan,list,6,direta,portavel,portavel
+4,Plan,list (filtro status),6,direta,portavel,portavel
+5,Plan,update,7,direta,portavel,portavel
+6,Plan,deactivate,9,indireta,portavel,portavel
+7,Plan,activate,8,indireta,portavel,portavel
+8,Card,tokenize,3,indireta,portavel,portavel
+9,Subscription,create,15,direta,portavel,portavel
+10,Subscription,get,16,direta,portavel,portavel
+11,Subscription,list,17,direta,portavel,portavel
+12,Subscription,list (filtro reference),17,direta,portavel,portavel
+13,Subscription,list (filtro status),17,direta,portavel,portavel
+14,Subscription,update (valor),18,direta,portavel,portavel
+15,Subscription,suspend,19,indireta,portavel,portavel
+16,Subscription,activate,20,indireta,portavel,portavel
+17,Subscription,cancel,21,indireta,portavel,portavel
+18,Invoice,listInvoiceBySubscription,32,indireta,portavel,portavel_com_condicao
+19,Invoice,getInvoice,30,direta,portavel,portavel_com_condicao
+20,Invoice,listPayments (da fatura),33,indireta,portavel,portavel_com_condicao
+21,Invoice,getPayment,35,indireta,portavel,portavel
+22,Invoice,listPayments (geral),36,indireta,portavel,portavel_com_condicao
+23,Invoice,listPayments (intervalo de datas),36,indireta,portavel_com_condicao,portavel_com_condicao
+24,Invoice,listPayments (filtro status),36,indireta,portavel,portavel_com_condicao

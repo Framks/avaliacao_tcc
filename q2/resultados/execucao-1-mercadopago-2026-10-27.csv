@@ -1,0 +1,25 @@
+data,execucao,provedor,versao_sdk,caso,operacao,classe,excecao,campos,tentativas,tempo_ms,observacao
+2026-10-27T18:35:31-03:00,1,MERCADO_PAGO,47c89c746334e92d56acb67725018fa4025fb355,1,plan.create,portavel,,id=preenchido|preenchido;name=Plano Q2 20261027183531|Plano Q2 20261027183531;amount=5000 BRL|5000 BRL;interval=MONTH/1|MONTH/1;status=ACTIVE|ACTIVE,1,1025,
+2026-10-27T18:35:32-03:00,1,MERCADO_PAGO,47c89c746334e92d56acb67725018fa4025fb355,2,plan.get,portavel,,name=Plano Q2 20261027183531|Plano Q2 20261027183531;amount=5000 BRL|5000 BRL;interval=MONTH/1|MONTH/1;status=ACTIVE|ACTIVE,1,161,
+2026-10-27T18:35:32-03:00,1,MERCADO_PAGO,47c89c746334e92d56acb67725018fa4025fb355,3,plan.list,portavel,,todos.id=preenchido|15/15;todos.status=preenchido|15/15;itens=<=15|15,1,201,
+2026-10-27T18:35:32-03:00,1,MERCADO_PAGO,47c89c746334e92d56acb67725018fa4025fb355,4,plan.list (filtro status),portavel,,todos.status=ACTIVE|15/15,1,198,
+2026-10-27T18:35:32-03:00,1,MERCADO_PAGO,47c89c746334e92d56acb67725018fa4025fb355,5,plan.update,portavel,,name=Plano Q2 20261027183531 (editado)|Plano Q2 20261027183531 (editado);amount=5500 BRL|5500 BRL;interval=MONTH/1|MONTH/1,1,440,
+2026-10-27T18:35:33-03:00,1,MERCADO_PAGO,47c89c746334e92d56acb67725018fa4025fb355,6,plan.deactivate,portavel,,status=INACTIVE|INACTIVE,1,460,
+2026-10-27T18:35:33-03:00,1,MERCADO_PAGO,47c89c746334e92d56acb67725018fa4025fb355,7,plan.activate,portavel,,status=ACTIVE|ACTIVE,1,415,
+2026-10-27T18:35:34-03:00,1,MERCADO_PAGO,47c89c746334e92d56acb67725018fa4025fb355,8,card.tokenize,portavel,,token=preenchido|preenchido,1,175,
+2026-10-27T18:35:34-03:00,1,MERCADO_PAGO,47c89c746334e92d56acb67725018fa4025fb355,9,subscription.create,portavel,,id=preenchido|preenchido;status=ACTIVE|ACTIVE;plan.id=85ab1cfc29c0451594e5a199ea67cb81|85ab1cfc29c0451594e5a199ea67cb81;referenceId=Q2-20261027183531|Q2-20261027183531,1,1739,
+2026-10-27T18:35:36-03:00,1,MERCADO_PAGO,47c89c746334e92d56acb67725018fa4025fb355,10,subscription.get,portavel,,status=ACTIVE|ACTIVE;plan.id=85ab1cfc29c0451594e5a199ea67cb81|85ab1cfc29c0451594e5a199ea67cb81;referenceId=Q2-20261027183531|Q2-20261027183531;amount=5500 BRL|5500 BRL,1,294,
+2026-10-27T18:35:36-03:00,1,MERCADO_PAGO,47c89c746334e92d56acb67725018fa4025fb355,11,subscription.list,portavel,,todos.id=preenchido|12/12;todos.status=preenchido|12/12;itens=<=15|12,1,173,
+2026-10-27T18:35:36-03:00,1,MERCADO_PAGO,47c89c746334e92d56acb67725018fa4025fb355,12,subscription.list (filtro reference),falha_silenciosa,,contem.id=c1e13457c7f744218e6be1358df604e2|presente;todos.referenceId=Q2-20261027183531|1/12,1,164,
+2026-10-27T18:35:36-03:00,1,MERCADO_PAGO,47c89c746334e92d56acb67725018fa4025fb355,13,subscription.list (filtro status),portavel,,todos.status=ACTIVE|2/2,1,149,
+2026-10-27T18:35:36-03:00,1,MERCADO_PAGO,47c89c746334e92d56acb67725018fa4025fb355,18,invoice.listInvoiceBySubscription,portavel_com_condicao,,itens=>=1|1;todos.subscriptionId=c1e13457c7f744218e6be1358df604e2|1/1,5,230,espera_ms=40857
+2026-10-27T18:36:17-03:00,1,MERCADO_PAGO,47c89c746334e92d56acb67725018fa4025fb355,19,invoice.getInvoice,portavel,,status=PAID|PAID;amount=5500 BRL|5500 BRL,1,153,espera_ms=153
+2026-10-27T18:36:17-03:00,1,MERCADO_PAGO,47c89c746334e92d56acb67725018fa4025fb355,20,invoice.listPayments (da fatura),portavel,,itens=>=1|1;primeiro.status=APPROVED|APPROVED,1,312,espera_ms=313
+2026-10-27T18:36:18-03:00,1,MERCADO_PAGO,47c89c746334e92d56acb67725018fa4025fb355,21,invoice.getPayment,portavel,,status=APPROVED|APPROVED;amount=5500 BRL|5500 BRL,1,153,
+2026-10-27T18:36:18-03:00,1,MERCADO_PAGO,47c89c746334e92d56acb67725018fa4025fb355,22,invoice.listPayments (geral),portavel,,todos.id=preenchido|13/13;todos.status=preenchido|13/13;todos.amount=preenchido|13/13;info:contem.pagamento21=186412278520|presente,1,409,
+2026-10-27T18:36:18-03:00,1,MERCADO_PAGO,47c89c746334e92d56acb67725018fa4025fb355,23,invoice.listPayments (intervalo de datas),portavel,,"todos.createdAt=[2026-09-27T18:36:18-03:00, 2026-10-27T18:36:18-03:00]|13/13;contem.pagamento21=186412278520|presente",1,332,
+2026-10-27T18:36:19-03:00,1,MERCADO_PAGO,47c89c746334e92d56acb67725018fa4025fb355,24,invoice.listPayments (filtro status),portavel,,todos.status=APPROVED|13/13,1,392,
+2026-10-27T18:36:19-03:00,1,MERCADO_PAGO,47c89c746334e92d56acb67725018fa4025fb355,14,subscription.update (valor),portavel,,amount=4500 BRL|4500 BRL;status=ACTIVE|ACTIVE;plan.id=85ab1cfc29c0451594e5a199ea67cb81|85ab1cfc29c0451594e5a199ea67cb81,1,485,
+2026-10-27T18:36:19-03:00,1,MERCADO_PAGO,47c89c746334e92d56acb67725018fa4025fb355,15,subscription.suspend,portavel,,status=SUSPENDED|SUSPENDED,1,490,
+2026-10-27T18:36:20-03:00,1,MERCADO_PAGO,47c89c746334e92d56acb67725018fa4025fb355,16,subscription.activate,portavel,,status=ACTIVE|ACTIVE,1,488,
+2026-10-27T18:36:20-03:00,1,MERCADO_PAGO,47c89c746334e92d56acb67725018fa4025fb355,17,subscription.cancel,portavel,,status=CANCELED|CANCELED,1,483,
